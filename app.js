@@ -18,7 +18,7 @@
       downloadTitle:"Скачать Luma",downloadDesc:"Локальное приложение Windows для управления активностью и Discord Rich Presence.",portable:"Портативный EXE",portableDesc:"Не требует установки. Запусти файл и настрой приложения, которые хочешь показывать.",getFile:"Скачать Luma.exe",unavailable:"Ссылка готовится",pending:"Публичная ссылка на выпуск ещё не подтверждена. После публикации здесь появится скачивание.",releasePage:"Страница релиза",
       file:"Файл",size:"Размер",check:"SHA-256",system:"Система",copy:"Копировать",copied:"Скопировано",copyError:"Не удалось скопировать. Выдели значение вручную.",setupTitle:"Первый запуск",setupSteps:["Скачай Luma.exe для Windows x64 и запусти его.","Открой Discord Desktop, если хочешь делиться активностью.","В Luma открой Settings, включи Share activity on Discord и сохрани изменения.","Выбери или создай профиль приложения. Проверь Discord preview на Overview."],
       idTitle:"Публичный Application ID Luma",idDesc:"Уже задан в новых установках. При необходимости вставь его в Global application ID или нажми Use Luma ID.",startGuide:"Подробные инструкции",requirement:"Windows 10/11, x64",
-      footerDesc:"Локальный менеджер активности Windows. Независимое приложение, не связанное с Discord или OpenAI.",footerNav:"Продукт",footerDocs:"Документация",footerVersion:"Версия сайта для Luma",footerLegal:"© 2026 Luma",loading:"Документация готовится."
+      footerDesc:"Локальный менеджер активности Windows. Независимое приложение, не связанное с Discord или OpenAI.",footerNav:"Продукт",footerDocs:"Документация",footerVersion:"Версия сайта для Luma",footerLegal:"© 2026 Luma",loading:"Документация готовится.",quickGuide:"Краткое руководство",openScreenshot:"Открыть скриншот"
     },
     en:{
       nav:["Home","Features","Knowledge base","Updates","Download"],menu:"Open menu",closeMenu:"Close menu",navigation:"Navigation",language:"Language",skip:"Skip to content",
@@ -35,7 +35,7 @@
       downloadTitle:"Download Luma",downloadDesc:"A local Windows activity manager with configurable Discord Rich Presence.",portable:"Portable EXE",portableDesc:"No installation required. Run the file and set up the applications you want to show.",getFile:"Download Luma.exe",unavailable:"Download pending",pending:"The public release link has not been verified yet. The download will appear here after publication.",releasePage:"Release page",
       file:"File",size:"Size",check:"SHA-256",system:"System",copy:"Copy",copied:"Copied",copyError:"Couldn't copy. Select and copy the value manually.",setupTitle:"First launch",setupSteps:["Download Luma.exe for Windows x64 and run it.","Open Discord Desktop if you want to share activity.","In Luma, open Settings, enable Share activity on Discord and save changes.","Choose or create an application profile. Check Discord preview on Overview."],
       idTitle:"Luma public Application ID",idDesc:"Already set for new installs. Enter it in Global application ID or select Use Luma ID if you need to restore it.",startGuide:"Read the setup guides",requirement:"Windows 10/11, x64",
-      footerDesc:"Local Windows activity manager. Independent from Discord and OpenAI.",footerNav:"Product",footerDocs:"Documentation",footerVersion:"Website for Luma",footerLegal:"© 2026 Luma",loading:"Documentation is being prepared."
+      footerDesc:"Local Windows activity manager. Independent from Discord and OpenAI.",footerNav:"Product",footerDocs:"Documentation",footerVersion:"Website for Luma",footerLegal:"© 2026 Luma",loading:"Documentation is being prepared.",quickGuide:"Quick start guide",openScreenshot:"Open screenshot"
     }
   };
   function pluralRu(n,a,b,c){const m=n%10,k=n%100;return m===1&&k!==11?a:m>=2&&m<=4&&(k<12||k>14)?b:c;}
@@ -60,7 +60,7 @@
   const $=selector=>document.querySelector(selector);
   const esc=value=>String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const routeNames=["home","features","kb","updates","download"];
-  let lang=detectLanguage(),lastSearch="",focusSearch=false,toastTimer;
+  let lang=detectLanguage(),lastSearch="",focusSearch=false,toastTimer,cleanupDemo=null;
   function detectLanguage(){
     const query=new URLSearchParams(location.search).get("lang");
     if(query==="en"||query==="ru")return query;
@@ -88,24 +88,35 @@
     const i=strings();document.documentElement.lang=lang;
     $("#skip-link").textContent=i.skip;
     const nav=$("#site-nav");nav.setAttribute("aria-label",i.navigation);
-    nav.innerHTML=routeNames.map((name,n)=>'<a '+(current===name?'aria-current="page" ':'')+'class="'+(name==="download"?"nav-download":"")+'" href="#'+name+'">'+esc(i.nav[n])+'</a>').join("");
+    const rebuild=nav.dataset.lang!==lang;
+    if(rebuild){
+      nav.dataset.lang=lang;
+      nav.innerHTML=routeNames.map((name,n)=>'<a class="'+(name==="download"?"nav-download":"")+'" href="#'+name+'">'+esc(i.nav[n])+'</a>').join("");
+    }
+    for(const a of nav.querySelectorAll("a")){if(a.getAttribute("href")==="#"+current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}
     $("#header-download").textContent=i.nav[4];$("#header-download").setAttribute("aria-current",current==="download"?"page":"false");
     $(".language-switch").setAttribute("aria-label",i.language);
     document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));
-    closeMenu();
+    closeMenu();window.LUMA_MOTION?.updateNav(nav,rebuild);
   }
-  function closeMenu(){const toggle=$("#menu-toggle");$("#site-nav").classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label",strings().menu)}
+  function closeMenu(animate=false){const toggle=$("#menu-toggle"),nav=$("#site-nav");if(window.LUMA_MOTION)window.LUMA_MOTION.menu(nav,false,animate);else nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label",strings().menu)}
   function footer(){
     const i=strings();
-    $("#site-footer").innerHTML='<div class="container"><div class="footer-inner"><div class="footer-brand"><a class="brand" href="#home"><img src="assets/mark.png" alt="" width="32" height="32"><span>Luma</span></a><p class="footer-text">'+esc(i.footerDesc)+'</p></div><div class="footer-group"><h3>'+esc(i.footerNav)+'</h3>'+["home","features","updates","download"].map(name=>link("#"+name,i.nav[routeNames.indexOf(name)])).join("")+'</div><div class="footer-group"><h3>'+esc(i.footerDocs)+'</h3>'+link("#kb",i.readKb)+link(helpUrl(),i.help)+'</div></div><div class="footer-bottom"><span>'+esc(i.footerLegal)+'</span><span>'+esc(i.footerVersion)+" "+esc(cfg.version||"1.0.8")+'</span></div></div>';
+    $("#site-footer").innerHTML='<div class="container"><div class="footer-inner"><div class="footer-brand"><a class="brand" href="#home"><img src="assets/mark.png" alt="" width="32" height="32"><span>Luma</span></a><p class="footer-text">'+esc(i.footerDesc)+'</p></div><div class="footer-group"><h3>'+esc(i.footerNav)+'</h3>'+["home","features","updates","download"].map(name=>link("#"+name,i.nav[routeNames.indexOf(name)])).join("")+'</div><div class="footer-group"><h3>'+esc(i.footerDocs)+'</h3>'+link("#kb",i.readKb)+link(helpUrl(),i.help)+link("guide-"+lang+"/",i.quickGuide)+'</div></div><div class="footer-bottom"><span>'+esc(i.footerLegal)+'</span><span>'+esc(i.footerVersion)+" "+esc(cfg.version||"1.0.8")+'</span></div></div>';
   }
   function helpUrl(){const help=categories().find(c=>c.id==="help");return help?.articles?.length?articleUrl(help.articles[0]):"#kb";}
   function startUrl(){const start=categories().find(c=>c.id==="start");return start?.articles?.length?articleUrl(start.articles[0]):"#kb";}
   function pageHero(title,desc){return '<section class="page-hero"><div class="container"><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></section>';}
+  function screenshot(src,caption,lazy=false){
+    return '<button type="button" class="screenshot-trigger" data-screenshot="'+esc(src)+'" data-caption="'+esc(caption)+'" aria-label="'+esc(strings().openScreenshot+": "+caption)+'"><img '+(lazy?'loading="lazy" ':"")+'src="'+esc(src)+'" width="1120" height="790" alt="'+esc(caption)+'"><span class="screenshot-zoom" aria-hidden="true">'+icon("search")+'</span></button>';
+  }
+  function demoSection(inner=false){
+    return window.LUMA_DEMO?.mount?'<section class="section"><div '+(inner?'':'class="container" ')+'id="wobble-demo"></div></section>':"";
+  }
   function home(){
     const i=strings(),features=(data().features||[]).slice(0,3),pop=popularArticles().slice(0,3);
-    return '<section class="home-hero"><div class="container"><div class="hero-copy"><h1>'+esc(i.hero1)+'<br>'+esc(i.hero2)+'</h1><p>'+esc(i.heroDesc)+'</p><div class="hero-actions">'+button("#download",i.downloadWin,"download")+button("#kb",i.readKb,"book",false)+'</div></div><figure class="hero-product"><img src="assets/01-overview.png" width="1120" height="790" alt="'+esc(i.appScreenshot)+'"><figcaption class="hero-caption"><span>'+esc(i.appScreenshot)+'</span><span>'+esc(i.release+" "+(cfg.version||"1.0.8")+" / "+i.platform)+'</span></figcaption></figure></div></section>'+
-      '<section class="section"><div class="container story"><div><h2>'+esc(i.storyTitle)+'</h2><p>'+esc(i.storyDesc)+'</p><div class="feature-lines">'+features.map(f=>'<div class="feature-line">'+icon(f.icon||"grid")+'<div><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary)+'</p></div></div>').join("")+'</div><a class="quiet-link" href="#features">'+esc(i.seeFeatures)+icon("arrow")+'</a></div><figure class="story-image"><img src="assets/02-applications.png" loading="lazy" width="1120" height="790" alt="'+esc(i.screens[0])+'"></figure></div></section>'+
+    return '<section class="home-hero"><div class="container"><div class="hero-copy"><h1>'+esc(i.hero1)+'<br>'+esc(i.hero2)+'</h1><p>'+esc(i.heroDesc)+'</p><div class="hero-actions">'+button("#download",i.downloadWin,"download")+button("#kb",i.readKb,"book",false)+'</div></div><figure class="hero-product">'+screenshot("assets/01-overview.png",i.appScreenshot)+'<figcaption class="hero-caption"><span>'+esc(i.appScreenshot)+'</span><span>'+esc(i.release+" "+(cfg.version||"1.0.8")+" / "+i.platform)+'</span></figcaption></figure></div></section>'+
+      '<section class="section"><div class="container story"><div><h2>'+esc(i.storyTitle)+'</h2><p>'+esc(i.storyDesc)+'</p><div class="feature-lines">'+features.map(f=>'<div class="feature-line">'+icon(f.icon||"grid")+'<div><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary)+'</p></div></div>').join("")+'</div><a class="quiet-link" href="#features">'+esc(i.seeFeatures)+icon("arrow")+'</a></div><figure class="story-image">'+screenshot("assets/02-applications.png",i.screens[0],true)+'</figure></div></section>'+demoSection()+
       '<section class="section"><div class="container kb-preview"><div><h2>'+esc(i.kbPreviewTitle)+'</h2><p>'+esc(i.kbPreviewDesc)+'</p><a class="quiet-link" href="#kb">'+esc(i.allGuides)+icon("arrow")+'</a></div><div><ul class="article-list">'+pop.map(a=>'<li>'+articleRow(a,false)+'</li>').join("")+'</ul></div></div></section>';
   }
   function popularArticles(){
@@ -144,9 +155,9 @@
   function search(q){
     lastSearch=q;const input=$("#kb-search"),form=$("#kb-search-form"),defaultView=$("#kb-default"),results=$("#search-results");
     if(!input||!results)return;
-    form.dataset.filled=String(Boolean(q.trim()));
+    const wasResults=!results.hidden;form.dataset.filled=String(Boolean(q.trim()));
     const terms=words(q);
-    if(!terms.length){defaultView.hidden=false;results.hidden=true;results.innerHTML="";return;}
+    if(!terms.length){defaultView.hidden=false;results.hidden=true;results.innerHTML="";if(wasResults)window.LUMA_MOTION?.searchSwap(defaultView);return;}
     defaultView.hidden=true;results.hidden=false;
     const ranked=articles().map(a=>{
       const hay=gather(a);if(!terms.every(t=>hay.includes(t)))return null;
@@ -164,6 +175,7 @@
     }).filter(Boolean).sort((a,b)=>b.score-a.score);
     const i=strings();results.innerHTML='<h2>'+esc(i.results)+'</h2><p class="result-count" role="status">'+esc(i.resultCount(ranked.length))+'</p>'+
       (ranked.length?'<ul class="article-list">'+ranked.map(a=>'<li>'+articleRow(a,true,q)+'</li>').join("")+'</ul>':'<div class="empty-state"><h3>'+esc(i.noResult)+'</h3><p>'+esc(i.noResultDesc)+'</p><button class="button button-quiet" type="button" data-reset-search>'+esc(i.reset)+'</button></div>');
+    if(!wasResults)window.LUMA_MOTION?.searchSwap(results);
   }
   function setupSearch(){
     const input=$("#kb-search"),form=$("#kb-search-form");
@@ -194,7 +206,7 @@
   }
   function featuresPage(){
     const i=strings(),feature=data().features||[],screens=["02-applications.png","06-profile-editor.png","04-settings.png","20-sheet-drag.png"];
-    return pageHero(i.featuresTitle,i.featuresDesc)+'<section class="features-body"><div class="container"><div class="feature-grid">'+feature.map(f=>'<div class="feature-detail"><div class="category-icon">'+icon(f.icon||"book")+'</div><div><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary)+'</p></div></div>').join("")+'</div><section class="section"><div class="section-header"><h2>'+esc(i.screensTitle)+'</h2><a class="quiet-link" href="#kb">'+esc(i.allGuides)+icon("arrow")+'</a></div><div class="screenshot-gallery">'+screens.map((src,n)=>'<figure class="gallery-item"><img loading="lazy" src="assets/'+src+'" width="1120" height="790" alt="'+esc(i.screens[n])+'"><figcaption>'+esc(i.screens[n])+'</figcaption></figure>').join("")+'</div></section>'+button("#download",i.downloadWin,"download")+'</div></section>';
+    return pageHero(i.featuresTitle,i.featuresDesc)+'<section class="features-body"><div class="container"><div class="feature-grid">'+feature.map(f=>'<div class="feature-detail"><div class="category-icon">'+icon(f.icon||"book")+'</div><div><h3>'+esc(f.title)+'</h3><p>'+esc(f.summary)+'</p></div></div>').join("")+'</div>'+demoSection(true)+'<section class="section"><div class="section-header"><h2>'+esc(i.screensTitle)+'</h2><a class="quiet-link" href="#kb">'+esc(i.allGuides)+icon("arrow")+'</a></div><div class="screenshot-gallery">'+screens.map((src,n)=>'<figure class="gallery-item">'+screenshot("assets/"+src,i.screens[n],true)+'<figcaption>'+esc(i.screens[n])+'</figcaption></figure>').join("")+'</div></section>'+button("#download",i.downloadWin,"download")+'</div></section>';
   }
   function date(value){
     const d=new Date(value+"T12:00:00Z");if(Number.isNaN(d.getTime()))return value;
@@ -211,6 +223,7 @@
     return pageHero(i.downloadTitle,i.downloadDesc)+'<section class="download-body"><div class="container download-grid"><section class="download-card"><div class="mark-wrap"><img src="assets/mark.png" alt="" width="64" height="64"><div><h2>Luma '+esc(cfg.version||"1.0.8")+'</h2><p>'+esc(i.portable+" / "+i.platform)+'</p></div></div><p>'+esc(i.portableDesc)+'</p>'+download+(published&&cfg.releasePage?'<a class="quiet-link" href="'+esc(cfg.releasePage)+'" target="_blank" rel="noopener noreferrer">'+esc(i.releasePage)+icon("external")+'</a>':'<p class="status">'+esc(i.pending)+'</p>')+'<dl class="file-details"><div><dt>'+esc(i.file)+'</dt><dd>'+esc(cfg.fileName||"Luma.exe")+'</dd></div><div><dt>'+esc(i.size)+'</dt><dd>'+esc(size?size.toLocaleString(lang,{maximumFractionDigits:1})+" MiB":"—")+'</dd></div><div><dt>'+esc(i.system)+'</dt><dd>'+esc(i.requirement)+'</dd></div><div><dt>'+esc(i.check)+'</dt><dd class="copy-row"><code>'+esc(cfg.sha256||"")+'</code>'+copyButton(cfg.sha256||"")+'</dd></div></dl></section><section class="setup-card"><h2>'+esc(i.setupTitle)+'</h2><ol>'+i.setupSteps.map(step=>'<li>'+esc(step)+'</li>').join("")+'</ol><div class="id-box"><h3>'+esc(i.idTitle)+'</h3><p>'+esc(i.idDesc)+'</p><div class="copy-row"><code>'+esc(cfg.appId||"1585979049178566841")+'</code>'+copyButton(cfg.appId||"1585979049178566841")+'</div></div>'+button(startUrl(),i.startGuide,"book",false)+'</section></div></section>';
   }
   function render(scroll=true){
+    window.LUMA_MOTION?.beforeRender();cleanupDemo?.();cleanupDemo=null;
     const r=route(),i=strings(),isArticle=r.startsWith("article/"),current=isArticle?"kb":routeNames.includes(r)?r:"kb";
     clearTimeout(toastTimer);$("#toast").classList.remove("show");
     header(current);
@@ -220,8 +233,10 @@
       const pages={home,features:featuresPage,kb:kbIndex,updates:updatesPage,download:downloadPage};
       body=pages[current]();title=i.nav[routeNames.indexOf(current)];
     }
-    $("#main").innerHTML=body;document.title=(current==="home"?"Luma — "+i.hero1+" "+i.hero2:title+" — Luma");footer();setupSearch();
-    if(scroll){window.scrollTo({top:0,behavior:"instant"});}
+    $("#main").innerHTML=body;document.title=current==="home"?(lang==="ru"?"Luma - Discord Rich Presence для Windows | Скачать и настроить":"Luma - Discord Rich Presence for Windows | Download and guides"):title+" - Luma";footer();setupSearch();
+    if(scroll){$("#main").focus({preventScroll:true});window.scrollTo({top:0,behavior:"instant"});}
+    const demo=$("#wobble-demo");if(demo&&window.LUMA_DEMO?.mount)cleanupDemo=window.LUMA_DEMO.mount(demo,lang);
+    window.LUMA_MOTION?.enter($("#main"));
   }
   async function copy(value){
     if(!value)return;
@@ -235,7 +250,8 @@
   function toast(message){const node=$("#toast");node.textContent=message;node.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2200)}
   document.addEventListener("click",event=>{
     const target=event.target.closest("button,a");if(!target)return;
-    if(target.id==="menu-toggle"){const open=$("#site-nav").classList.toggle("open");target.setAttribute("aria-expanded",String(open));target.setAttribute("aria-label",open?strings().closeMenu:strings().menu);return;}
+    if(target.id==="menu-toggle"){const nav=$("#site-nav"),open=!nav.classList.contains("open");if(!open){closeMenu(true);return;}if(window.LUMA_MOTION)window.LUMA_MOTION.menu(nav,true);else nav.classList.add("open");target.setAttribute("aria-expanded","true");target.setAttribute("aria-label",strings().closeMenu);return;}
+    if(target.dataset.screenshot){window.LUMA_MOTION?.openLightbox(target,lang);return;}
     if(target.dataset.lang){language(target.dataset.lang);return;}
     if(target.dataset.query!==undefined){const field=$("#kb-search");if(field){field.value=target.dataset.query;search(field.value);field.focus()}return;}
     if(target.id==="clear-search"||target.hasAttribute("data-reset-search")){const field=$("#kb-search");if(field){field.value="";search("");field.focus()}return;}
@@ -246,7 +262,7 @@
   document.addEventListener("keydown",event=>{
     const editable=event.target instanceof Element&&event.target.matches("input,textarea,select,[contenteditable]");
     if(event.key==="/"&&!editable&&!event.ctrlKey&&!event.metaKey&&!event.altKey){event.preventDefault();if(route()==="kb")$("#kb-search")?.focus();else{focusSearch=true;go("kb")}}
-    if(event.key==="Escape"&&$("#site-nav").classList.contains("open")){closeMenu();$("#menu-toggle").focus()}
+    if(event.key==="Escape"&&$("#site-nav").classList.contains("open")){closeMenu(true);$("#menu-toggle").focus()}
   });
   window.addEventListener("hashchange",()=>render());
   $("#skip-link").addEventListener("click",event=>{event.preventDefault();$("#main").focus();$("#main").scrollIntoView()});

@@ -1,0 +1,29 @@
+/* Local interactive spring demonstration; no global styling. */
+.luma-demo{padding:0;min-width:0;color:var(--ink,#f4f6fa)}
+.luma-demo .luma-demo__header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.luma-demo .luma-demo__header>div:first-child{min-width:0;max-width:730px}
+.luma-demo .luma-demo__eyebrow{display:block;margin-bottom:10px;font-weight:650;font-size:.75rem;letter-spacing:.11em;color:var(--warm,#ffb985)}
+.luma-demo .luma-demo__header h2{font-size:clamp(1.65rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.036em;margin:0 0 8px;text-wrap:balance}
+.luma-demo .luma-demo__header p,.luma-demo .luma-demo__hint,.luma-demo .luma-demo__note{color:var(--muted,#a8b4c6);font-size:.95rem;margin:0;line-height:1.55}
+.luma-demo .luma-demo__actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;flex-shrink:0}
+.luma-demo .luma-demo__actions button{border:1px solid var(--line,#303c4e);border-radius:12px;background:var(--surface,#181f2b);padding:10px 15px;min-height:44px;line-height:1.3;color:var(--ink,#f4f6fa);font:inherit;font-size:.87rem;font-weight:650;cursor:pointer;transition:background 160ms ease,border-color 160ms ease,transform 160ms ease}
+.luma-demo .luma-demo__actions button:hover:not(:disabled){background:var(--surface-up,#202938);border-color:var(--ice,#b3dfff)}
+.luma-demo .luma-demo__actions button:active:not(:disabled){transform:scale(.97)}
+.luma-demo .luma-demo__actions button:disabled{opacity:.5;cursor:default}
+.luma-demo .luma-demo__stage{height:clamp(258px,48vw,560px);width:100%;position:relative;isolation:isolate;overflow:hidden;min-width:0;border:1px solid var(--line,#303c4e);border-radius:20px;
+  background:radial-gradient(ellipse at 25% 18%,rgba(136,191,233,.15),transparent 58%),radial-gradient(ellipse at 78% 68%,rgba(255,174,115,.085),transparent 60%),var(--bg-deep,#0b1018)}
+.luma-demo .luma-demo__stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.37;
+  background-image:radial-gradient(circle,rgba(166,194,225,.32) 1px,transparent 1.35px);background-size:24px 24px;mask-image:radial-gradient(ellipse at center,transparent 32%,#000 98%)}
+.luma-demo .luma-demo__stage canvas{position:absolute;display:none;inset:0;width:100%;height:100%;pointer-events:none}
+.luma-demo .luma-demo__fallback{position:absolute;left:50%;top:50%;width:auto;height:73%;max-width:73%;max-height:73%;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 12px 18px rgba(0,0,0,.30));pointer-events:none}
+.luma-demo.is-ready .luma-demo__stage canvas{display:block}
+.luma-demo.is-ready .luma-demo__fallback{display:none}
+.luma-demo .luma-demo__hit{display:none;position:absolute;top:0;left:0;z-index:2;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:10px;outline:none;-webkit-tap-highlight-color:transparent}
+.luma-demo.is-ready .luma-demo__hit{display:block}
+.luma-demo .luma-demo__hit.is-dragging{cursor:grabbing}
+.luma-demo .luma-demo__hit:focus-visible{outline:2px solid var(--ice,#b3dfff);outline-offset:4px}
+.luma-demo .luma-demo__hint{margin-top:12px;font-size:.88rem}
+.luma-demo .luma-demo__note{font-size:.76rem;color:var(--subtle,#8191a6);margin-top:4px}
+.luma-demo .luma-demo__sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:790px){.luma-demo .luma-demo__header{flex-direction:column;align-items:flex-start;gap:15px}.luma-demo .luma-demo__actions{justify-content:flex-start}.luma-demo .luma-demo__stage{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){.luma-demo .luma-demo__actions button{transition:none}.luma-demo .luma-demo__actions button:active{transform:none}}

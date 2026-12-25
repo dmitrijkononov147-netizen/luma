@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151e">
+  <title>Luma for Windows — Discord Rich Presence setup guide</title>
+  <meta name="description" content="Get started with Luma for Windows: portable app, Discord Rich Presence, application profiles, session timers, Codex integration and privacy settings.">
+  <link rel="canonical" href="https://luma-desktop.pages.dev/guide-en/">
+  <link rel="alternate" hreflang="en" href="https://luma-desktop.pages.dev/guide-en/">
+  <link rel="alternate" hreflang="ru" href="https://luma-desktop.pages.dev/guide-ru/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Luma">
+  <meta property="og:title" content="Luma for Windows — Discord Rich Presence setup guide">
+  <meta property="og:description" content="Get started with Luma for Windows: portable app, Discord Rich Presence, application profiles, session timers, Codex integration and privacy settings.">
+  <meta property="og:url" content="https://luma-desktop.pages.dev/guide-en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:image" content="https://luma-desktop.pages.dev/assets/01-overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../assets/mark.png">
+  <link rel="stylesheet" href="../guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="Luma home"><img src="../assets/mark.png" width="32" height="32" alt="">Luma</a>
+    <nav class="nav" aria-label="Navigation"><a href="../#kb">Interactive knowledge base</a><a href="../#download">Download for Windows</a><a href="../guide-ru/" lang="ru" hreflang="ru">Русский</a></nav>
+  </div></header>
+  <main class="wrap" id="main">
+    <div class="guide-hero"><div>
+      <p class="eyebrow">Luma / Quick start</p>
+      <h1>Set up Discord activity with Luma</h1>
+      <p class="lede">Luma is an independent Windows application for managing application profiles, timers and optional Discord Rich Presence. This guide covers everything from the first launch to checking whether your activity is visible.</p>
+      <div class="actions"><a class="btn primary" href="../#download">Download for Windows</a><a class="btn" href="../#kb">Interactive knowledge base</a></div>
+    </div><figure>
+      <img src="../assets/01-overview.png" alt="Example Luma dashboard with local activity and a session timer" width="1120" height="790">
+      <figcaption>Example interface. Luma's local preview does not by itself confirm what friends can see.</figcaption>
+    </figure></div>
+    <div class="content">
+      <article class="article">
+        <section class="guide-section" id="install"><h2>1. Download and launch</h2><p>The portable release is intended for Windows x64 and includes its .NET runtime. You do not need to install the .NET SDK separately.</p><ol><li>Open the <a href="../#download">download section</a> and choose the published Luma release.</li><li>Check the downloaded file's SHA-256 against the value on the site. Do not turn off Windows protection to launch the app.</li><li>Start Luma and the Discord desktop app with your own Discord account. You do not enter your Discord password in Luma.</li></ol></section>
+        <section class="guide-section" id="sharing"><h2>2. Turn on Rich Presence</h2><p>New Luma installations come with the public application ID <code>1585979049178566841</code>. It identifies an application; it is not a password or token. Sharing is off by default.</p><ol><li>Open <strong>Settings</strong> in Luma. Keep the built-in ID or replace it with the public ID of your own application in the <a href="https://discord.com/developers/applications">Discord Developer Portal</a>.</li><li>If you want to publish the selected activity, enable <strong>Share activity on Discord</strong>, then click <strong>Save changes</strong>.</li><li>Check Discord's activity sharing preferences and choose the audience you are comfortable with (for example, friends only).</li><li>Select a Luma profile or open an application that has automatic activation enabled. Ask a friend to check your profile to confirm visibility.</li></ol><aside class="note"><p>Luma uses the local Discord desktop interface. You do not need to link an account inside Luma or provide a user token, bot token or client secret.</p></aside></section>
+        <section class="guide-section" id="profiles"><h2>3. Create an application profile</h2><p>Go to <strong>Applications</strong> and choose <strong>Add application</strong>. Select a running process, specify an executable path or create a manual profile. Set the name, details, artwork and session timer. Turn on automatic activation if desired.</p><p>A profile may override the global Discord application ID. If you use your own ID, specify asset keys from that application's Developer Portal or publicly available HTTPS images. Setting local artwork in Luma does not automatically upload that image to Discord.</p></section>
+        <section class="guide-section" id="codex"><h2>4. Configure Codex integration</h2><p>The built-in profile detects supported local Codex Desktop and CLI processes. Model and reasoning-effort details depend on a supported metadata source and explicitly linking a specific local session. If these details cannot be reliably detected, enter values manually.</p><p>A linked session is not the same as automatically detecting the active tab. Only include a project name in the public status deliberately. Private model prompts, chat content and authentication tokens are not needed for Rich Presence.</p></section>
+        <section class="guide-section" id="trouble"><h2>5. If friends cannot see your activity</h2><ul><li><strong>Set up sharing:</strong> check that sharing is enabled and saved in Luma.</li><li><strong>Add application ID:</strong> check the public application ID and any selected profile override.</li><li><strong>Waiting for Discord:</strong> start the desktop Discord app. The browser version does not supply the required local IPC connection.</li><li><strong>Local preview:</strong> check the Discord audience settings and confirm visibility from a separate viewer.</li></ul><p>Pause sharing when needed, or select <strong>Exit</strong> in Luma's system tray menu. Closing the main window can leave Luma running in the tray.</p></section>
+        <section class="guide-section"><h2>More help</h2><p>The interactive Luma knowledge base includes additional articles about profiles, history, appearance and updates.</p><a class="btn" href="../#kb">Interactive knowledge base</a></section>
+      </article>
+      <nav class="toc" aria-label="In this guide"><p class="toc-title">In this guide</p><ol><li><a href="#install">Download and launch</a></li><li><a href="#sharing">Turn on Rich Presence</a></li><li><a href="#profiles">Create an application profile</a></li><li><a href="#codex">Configure Codex integration</a></li><li><a href="#trouble">If friends cannot see your activity</a></li></ol></nav>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="../"><img src="../assets/mark.png" width="26" height="26" alt="">Luma</a><p>Luma is an independent Windows application, not an official Discord or OpenAI product.</p><a href="../guide-ru/" lang="ru" hreflang="ru">Русский</a></div></footer>
+</body>
+</html>

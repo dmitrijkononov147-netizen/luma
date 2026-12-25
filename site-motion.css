@@ -1,0 +1,92 @@
+/* Luma desktop-inspired motion. All effects animate only opacity and transform. */
+:root {
+  --luma-spring: cubic-bezier(.2,.86,.2,1.16);
+  --luma-fast: cubic-bezier(.2,.78,.25,1);
+  --luma-modal-backdrop: rgba(5,9,15,.84);
+}
+.button,.icon-button,.chip,.language-switch button,.copy-row button {
+  transition:transform 250ms var(--luma-spring),background 160ms var(--luma-fast),color 160ms var(--luma-fast),border-color 160ms var(--luma-fast);
+}
+.button:active:not([disabled]),.icon-button:active,.chip:active,.language-switch button:active,.copy-row button:active {
+  transform:scale(.965);
+}
+.popular-card {
+  transition:transform 290ms var(--luma-spring),background 170ms var(--luma-fast),border-color 170ms var(--luma-fast);
+}
+.popular-card:active {transform:translateY(0) scale(.985)}
+.article-link {transition:transform 240ms var(--luma-spring),color 170ms var(--luma-fast),background 170ms var(--luma-fast)}
+.article-link svg,.quiet-link svg {transition:transform 240ms var(--luma-spring),color 170ms var(--luma-fast)}
+.article-link:active {transform:scale(.99)}
+@media(hover:hover) {
+  .article-link:hover svg,.quiet-link:hover svg {transform:translateX(3px)}
+  .icon-button:hover,.chip:hover,.copy-row button:hover {transform:translateY(-1px)}
+}
+@media(hover:none) {
+  .button:hover,.popular-card:hover {transform:none}
+  .button:active:not([disabled]) {transform:scale(.965)}
+  .popular-card:active {transform:scale(.985)}
+}
+@media(min-width:851px) {
+  .site-nav {position:relative}
+  .site-nav.has-motion-indicator a[aria-current="page"]:after {display:none}
+  .nav-motion-indicator {
+    position:absolute;bottom:0;left:0;width:1px;height:2px;
+    background:var(--ice);pointer-events:none;opacity:0;
+    transform-origin:left center;
+    transform:translate3d(var(--nav-x,0px),0,0) scaleX(var(--nav-w,1));
+  }
+  .nav-motion-indicator.ready {
+    transition:transform 450ms var(--luma-spring),opacity 180ms var(--luma-fast)
+  }
+  .nav-motion-indicator.visible {opacity:1}
+}
+@media(max-width:850px) {
+  .nav-motion-indicator {display:none}
+  .site-nav.closing {display:grid;gap:4px;pointer-events:none}
+  .site-nav.closing .nav-download {display:block}
+}
+/* Screenshot inspection is a genuine button and native dialog, not a fake window. */
+.screenshot-trigger {
+  position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;
+  color:var(--ink);background:var(--clear);text-align:left;cursor:zoom-in;
+}
+.screenshot-trigger:focus-visible {outline:2px solid var(--warm);outline-offset:-4px}
+.screenshot-trigger img {width:100%;transform-origin:center;transition:transform 300ms var(--luma-spring)}
+.screenshot-trigger:active img {transform:scale(.992)}
+.screenshot-zoom {
+  position:absolute;right:12px;bottom:12px;width:40px;height:40px;
+  display:grid;place-items:center;border-radius:var(--small-radius);
+  background:var(--shade);border:1px solid var(--line);color:var(--ice-bright);
+  opacity:.9;transform:translateY(0);
+  transition:transform 260ms var(--luma-spring),background 160ms var(--luma-fast),opacity 160ms var(--luma-fast);
+}
+.screenshot-zoom svg {width:20px;height:20px}
+@media(hover:hover) {
+  .screenshot-trigger:hover .screenshot-zoom {transform:translateY(-3px);opacity:1;background:var(--surface-up)}
+}
+.luma-lightbox {
+  position:fixed;inset:0;margin:auto;padding:0;width:min(1120px,calc(100% - 48px));max-width:100%;
+  max-height:calc(100dvh - 48px);overflow:auto;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--bg-deep);color:var(--ink);
+  box-shadow:0 28px 88px var(--elevation);
+}
+.luma-lightbox::backdrop {background:var(--luma-modal-backdrop)}
+.luma-lightbox[open]:not(.motion-reduced)::backdrop {animation:lightbox-backdrop 250ms var(--luma-fast)}
+@keyframes lightbox-backdrop {from{opacity:0}to{opacity:1}}
+.lightbox-inner {display:flex;flex-direction:column}
+.lightbox-top {display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:16px;border-bottom:1px solid var(--line)}
+.lightbox-title {font-weight:650;color:var(--ink);font-size:1rem;margin:0}
+.lightbox-picture {display:block;width:100%;max-height:calc(100dvh - 112px);height:auto;object-fit:contain;background:var(--bg-deep)}
+.lightbox-close {flex-shrink:0}
+#wobble-demo {min-width:0}
+@media(max-width:600px) {
+  .luma-lightbox {width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+  .lightbox-picture {max-height:calc(100dvh - 84px)}
+  .lightbox-top {padding:8px 12px}
+  .screenshot-zoom {width:34px;height:34px;right:8px;bottom:8px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-motion-indicator,.button,.icon-button,.chip,.popular-card,.article-link,.article-link svg,.quiet-link svg,.screenshot-trigger img,.screenshot-zoom,.copy-row button,.language-switch button {transition:none!important}
+  .button:hover,.button:active,.icon-button:hover,.icon-button:active,.chip:hover,.chip:active,.popular-card:hover,.popular-card:active,.article-link:active,.article-link:hover svg,.quiet-link:hover svg,.screenshot-trigger:active img,.screenshot-trigger:hover .screenshot-zoom,.copy-row button:hover,.copy-row button:active,.language-switch button:active {transform:none!important}
+  .luma-lightbox::backdrop {animation:none!important}
+}
