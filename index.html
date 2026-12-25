@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151e">
+  <meta name="description" content="Luma: локальный менеджер активности Windows и Discord Rich Presence. Узнайте, как настроить профили, таймеры и приложение.">
+  <meta property="og:title" content="Luma: Windows activity, in focus">
+  <meta property="og:description" content="A local activity manager for Windows with configurable Discord Rich Presence.">
+  <meta property="og:image" content="assets/01-overview.png">
+  <title>Luma: активность Windows</title>
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="content.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" id="skip-link">К содержимому</a>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Luma"><img src="assets/mark.png" alt="" width="32" height="32"><span>Luma</span></a>
+      <nav id="site-nav" class="site-nav" aria-label="Навигация">
+        <a href="#home">Главная</a><a href="#features">Возможности</a><a href="#kb">База знаний</a><a href="#updates">Обновления</a>
+      </nav>
+      <div class="header-actions">
+        <div class="language-switch" aria-label="Язык"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a class="button button-header" href="#download" id="header-download">Скачать</a>
+        <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="home-hero">
+      <div class="container">
+        <div class="hero-copy"><h1>Твоя активность.<br>В центре внимания.</h1><p>Luma связывает приложения Windows с Discord и оставляет контроль у тебя.</p>
+          <div class="hero-actions"><a href="#download" class="button button-primary">Скачать для Windows</a><a href="#kb" class="button button-quiet">База знаний</a></div>
+        </div>
+        <figure class="hero-product"><img src="assets/01-overview.png" width="1120" height="790" alt="Реальный интерфейс Luma"></figure>
+      </div>
+    </section>
+    <noscript><div class="container no-script"><p>Для интерактивной базы знаний и переключения языка включите JavaScript. Luma: локальный менеджер активности Windows с настраиваемым Discord Rich Presence.</p><p>Public Discord Application ID: <code>1585979049178566841</code>.</p></div></noscript>
+  </main>
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner"><a class="brand" href="#home"><img src="assets/mark.png" alt="" width="28" height="28"><span>Luma</span></a><p>Независимое приложение для Windows.</p><a href="#download">Скачать</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
